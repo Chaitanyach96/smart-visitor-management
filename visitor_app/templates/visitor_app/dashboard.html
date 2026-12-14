@@ -1,0 +1,474 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Visitor Management Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar-custom {
+            background: white;
+            padding: 18px 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .navbar-custom h4 {
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .dashboard-title {
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            background: white;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .stat-card p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .total-card {
+            border-left: 5px solid #0d6efd;
+        }
+
+        .pending-card {
+            border-left: 5px solid #ffc107;
+        }
+
+        .approved-card {
+            border-left: 5px solid #198754;
+        }
+
+        .rejected-card {
+            border-left: 5px solid #dc3545;
+        }
+
+        .inside-card {
+            border-left: 5px solid #6610f2;
+        }
+
+        .completed-card {
+            border-left: 5px solid #20c997;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+
+        .chart-card h5 {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container py-4">
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar-custom d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+        <h4>Smart Visitor Management</h4>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <a href="/" class="btn btn-outline-primary">
+                Home
+            </a>
+
+            <a href="/register/" class="btn btn-outline-success">
+                Register Visitor
+            </a>
+
+            <a href="/scan-visitor/" class="btn btn-outline-warning">
+                QR Scanner
+            </a>
+
+            <a href="/visitors/" class="btn btn-outline-info">
+                Visitor List
+            </a>
+
+            <a href="/admin/" class="btn btn-outline-dark">
+                Admin Panel
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Dashboard Heading -->
+
+    <h2 class="dashboard-title">
+        Visitor Management Dashboard
+    </h2>
+
+
+    <!-- Statistics Cards -->
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="stat-card total-card">
+                <h2>{{ total_visitors }}</h2>
+                <p>Total Visitors</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card pending-card">
+                <h2>{{ pending_visitors }}</h2>
+                <p>Pending Visitors</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card approved-card">
+                <h2>{{ approved_visitors }}</h2>
+                <p>Approved Visitors</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card rejected-card">
+                <h2>{{ rejected_visitors }}</h2>
+                <p>Rejected Visitors</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card inside-card">
+                <h2>{{ currently_inside }}</h2>
+                <p>Currently Inside</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card completed-card">
+                <h2>{{ completed_visits }}</h2>
+                <p>Completed Visits</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Dashboard Charts -->
+
+    <div class="row g-4 mt-3">
+
+        <!-- Visitor Status Chart -->
+
+        <div class="col-md-6">
+
+            <div class="chart-card">
+
+                <h5>Visitor Status Analysis</h5>
+
+                <div class="chart-container">
+
+                    <canvas id="visitorStatusChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Attendance Chart -->
+
+        <div class="col-md-6">
+
+            <div class="chart-card">
+
+                <h5>Attendance Analysis</h5>
+
+                <div class="chart-container">
+
+                    <canvas id="attendanceChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Event-wise Visitor Chart -->
+
+    <div class="row g-4 mt-3">
+
+        <div class="col-12">
+
+            <div class="chart-card">
+
+                <h5>Event-wise Visitor Analysis</h5>
+
+                <div class="chart-container">
+
+                    <canvas id="eventVisitorChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <div class="text-center mt-5 text-muted">
+
+        <p>Smart Visitor Management System | Dashboard</p>
+
+    </div>
+
+</div>
+
+
+<!-- Event Statistics Data -->
+
+{{ event_stats|json_script:"event-stats-data" }}
+
+
+<!-- Chart.js Library -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<!-- Chart JavaScript -->
+
+<script>
+
+    // Visitor Status Chart
+
+    const visitorStatus = document.getElementById('visitorStatusChart');
+
+    new Chart(visitorStatus, {
+
+        type: 'doughnut',
+
+        data: {
+
+            labels: ['Pending', 'Approved', 'Rejected'],
+
+            datasets: [{
+
+                label: 'Visitors',
+
+                data: [
+                    Number('{{ pending_visitors }}'),
+                    Number('{{ approved_visitors }}'),
+                    Number('{{ rejected_visitors }}')
+                ],
+
+                backgroundColor: [
+                    '#ffc107',
+                    '#198754',
+                    '#dc3545'
+                ],
+
+                borderWidth: 1
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+                    position: 'bottom'
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // Attendance Chart
+
+    const attendance = document.getElementById('attendanceChart');
+
+    new Chart(attendance, {
+
+        type: 'bar',
+
+        data: {
+
+            labels: ['Currently Inside', 'Completed Visits'],
+
+            datasets: [{
+
+                label: 'Visitors',
+
+                data: [
+                    Number('{{ currently_inside }}'),
+                    Number('{{ completed_visits }}')
+                ],
+
+                backgroundColor: [
+                    '#6610f2',
+                    '#20c997'
+                ],
+
+                borderWidth: 1
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    ticks: {
+                        precision: 0
+                    }
+
+                }
+
+            },
+
+            plugins: {
+
+                legend: {
+                    display: false
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // Event-wise Visitor Chart
+
+    const eventStats = JSON.parse(
+        document.getElementById('event-stats-data').textContent
+    );
+
+    const eventLabels = eventStats.map(
+        item => item['event__event_name'] || 'No Event'
+    );
+
+    const eventValues = eventStats.map(
+        item => item.total
+    );
+
+    new Chart(document.getElementById('eventVisitorChart'), {
+
+        type: 'bar',
+
+        data: {
+
+            labels: eventLabels,
+
+            datasets: [{
+
+                label: 'Number of Visitors',
+
+                data: eventValues,
+
+                backgroundColor: '#0d6efd',
+
+                borderWidth: 1
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                    ticks: {
+                        precision: 0
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+
+</body>
+
+</html>

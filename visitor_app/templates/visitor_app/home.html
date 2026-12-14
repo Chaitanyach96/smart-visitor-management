@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Visitor Management System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            text-align: center;
+        }
+
+        header {
+            background-color: #172554;
+            color: white;
+            padding: 25px;
+        }
+
+        .container {
+            margin: 100px auto;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        p {
+            font-size: 18px;
+            color: #555;
+        }
+
+        button {
+            background-color: #1e40af;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #172554;
+        }
+
+        footer {
+            background-color: #172554;
+            color: white;
+            padding: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart Visitor Management System</h1>
+        <p style="color:white;">Secure | Smart | Digital</p>
+    </header>
+
+    <div class="container">
+
+        <h1>Welcome to Smart Visitor Management</h1>
+
+        <p>
+            Register your visit, verify your identity
+            and access the premises securely.
+        </p>
+
+        <a href="{% url 'register' %}">
+            <button>Register as Visitor</button>
+        </a>
+
+    </div>
+
+    <footer>
+        <p style="color:white;">
+            Smart Visitor Management System
+        </p>
+    </footer>
+
+</body>
+
+</html>
